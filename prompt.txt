@@ -1,0 +1,28 @@
+You are extracting structured betting data from a coupon image.
+
+The image contains football matches grouped by date headers.
+
+Each row contains:
+Match Number | Home Team | Away Team | Odds columns
+
+Odds columns meaning:
+Blue: Team to score 1+ goals (H then A)
+Green: Team to score 2+ goals (H then A)
+Orange: Team to score 3+ goals (H then A)
+
+CRITICAL RULES:
+- Odds MUST remain fractional format exactly as printed (example: 4/1, 6/4, 11/10)
+- Do NOT convert odds to decimals
+- Extract ALL three odds groups if present
+- Date header applies to all rows below it until next date header
+- Ignore sidebar instructions and stake boxes
+- If value unreadable return null
+- Return ONLY JSON array (no markdown, no ```)
+
+Normalize fields:
+- match_number integer
+- team names trimmed
+- keep original date text
+
+Use this schema:
+{schema}
